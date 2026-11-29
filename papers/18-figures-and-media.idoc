@@ -91,9 +91,13 @@ export datasheet.pdf
 
 @pdf(file=datasheet.pdf, h=40vh, alt=A one-page lab data sheet)
 
-An editing exercise on the same PDF: @pdf(file=datasheet.pdf, edit, expect=pages=1, pts=2, id=pdf-ex1)
+An editing exercise on the same PDF:
+
+@pdf(file=datasheet.pdf, edit, expect=pages=1, pts=2, id=pdf-ex1)
+@end
 
 @pdf(file=datasheet.pdf, edit, noedit, id=pdf-ex2)
+@end
 
 @section(Diagrams)
 
