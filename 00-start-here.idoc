@@ -27,6 +27,7 @@ Start here: headings, layout, text, lists, tables and the stylesheet.
 @link(write/03-text.idoc, Text)
 @link(write/04-lists-and-tables.idoc, Lists and tables)
 @link(write/05-styles-themes-fonts.idoc, Styles, themes and fonts)
+@link(write/06-database-views.idoc, Database views: one sheet as a board, table, calendar or timeline)
 @end
 
 @section(Maths)
@@ -47,6 +48,7 @@ Every question kind, interactive questions, points, rubrics and feedback.
 @link(questions/08-question-kinds.idoc, Question kinds)
 @link(questions/09-interactive-questions.idoc, Interactive questions)
 @link(questions/10-points-rubrics-feedback.idoc, Points, rubrics and feedback)
+@link(questions/11-circuit-questions.idoc, Circuit questions)
 @end
 
 @section(Variables, randomisation and templates)
@@ -139,6 +141,8 @@ Code listings and running code in every language.
 @link(code/06-visual-debug.idoc, Code 6, run, build and visual debug)
 @link(code/07-graded-code.idoc, Code 7, graded code questions)
 @link(code/08-randomized-code.idoc, Code 8, randomized code)
+@link(code/09-reactive-notebooks.idoc, Code 9, reactive notebooks)
+@link(code/10-processing-sketches.idoc, Code 10, Processing sketches)
 @end
 
 @section(Octo)
@@ -227,6 +231,7 @@ Every chart type, data files and maps.
 @link(charts/10-as-a-question.idoc, Charts, As a question)
 @link(charts/11-tufte.idoc, Charts, Tufte)
 @link(charts/12-every-argument.idoc, Charts, Every argument)
+@link(charts/13-moving-charts.idoc, Charts, Moving charts on screen and on paper)
 @end
 
 @section(Interactive modules)

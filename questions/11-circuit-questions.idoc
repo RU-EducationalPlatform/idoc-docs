@@ -1,0 +1,53 @@
+@style(../styles/IDocDemo.style)
+@title(Questions: Circuit questions)
+@subtitle(Ask for a circuit, and mark the circuit, not the drawing)
+
+@code{@q(circuit, solution="…")} asks the student to draw a circuit. On screen they place parts and wire them; on a printed paper they draw it in the box, and the scan grader reads the ink. Either way the answer is marked by what it connects, not by how it looks: a resistor turned round, a wire drawn the long way, or a part moved across the box is the same circuit, and it is marked right.
+
+@section(1. Writing the solution)
+
+The solution lists the parts, then the wires between their pins, separated by semicolons. A part is a kind, a name and a place (@code{resistor r1 at 2,0}); the place only lays out the model answer. A wire joins two pins: @code{b1.+} is the battery's positive end, @code{r1.1} the resistor's first lead.
+
+@qc(4) Draw a battery driving a single resistor.
+@q(circuit, solution="battery b1 at 0,0; resistor r1 at 2,0; wire w1 b1.+ to r1.1; wire w2 r1.2 to b1.-")
+
+@code(idoc)
+@qc(4) Draw a battery driving a single resistor.
+@q(circuit, solution="battery b1 at 0,0; resistor r1 at 2,0; wire w1 b1.+ to r1.1; wire w2 r1.2 to b1.-")
+@end
+
+@section(2. A switch and a lamp)
+
+Every part has two pins named 1 and 2, except the sources, whose pins are + and -. Here a switch sits between the battery and a lamp, so the student has to put it in the loop, not beside it.
+
+@qc(4) Draw a battery, a switch and a lamp, so that the switch turns the lamp on and off.
+@q(circuit, solution="battery b1 at 0,0; switch s1 at 2,0; lamp l1 at 4,0; wire w1 b1.+ to s1.1; wire w2 s1.2 to l1.1; wire w3 l1.2 to b1.-")
+
+@code(idoc)
+@q(circuit, solution="battery b1 at 0,0; switch s1 at 2,0; lamp l1 at 4,0; wire w1 b1.+ to s1.1; wire w2 s1.2 to l1.1; wire w3 l1.2 to b1.-")
+@end
+
+@section(3. Two resistors in parallel)
+
+Parallel means both resistors join the same two points. Each resistor's leads go to the battery's two ends, and either order of the leads is accepted.
+
+@qc(6) Draw two resistors in parallel across a battery.
+@q(circuit, solution="battery b1 at 0,0; resistor r1 at 2,-1; resistor r2 at 2,1; wire w1 b1.+ to r1.1; wire w2 b1.+ to r2.1; wire w3 r1.2 to b1.-; wire w4 r2.2 to b1.-")
+
+@code(idoc)
+@q(circuit, solution="battery b1 at 0,0; resistor r1 at 2,-1; resistor r2 at 2,1; wire w1 b1.+ to r1.1; wire w2 b1.+ to r2.1; wire w3 r1.2 to b1.-; wire w4 r2.2 to b1.-")
+@end
+
+@box(w=100%, style=tip)
+The parts a solution can name: battery, switch, lamp, resistor, capacitor, inductor, diode, led, ground, vsource, isource, motor, fuse, ammeter, voltmeter, node, transistor and opamp.
+@end
+
+@section(Quick reference)
+
+@table
+| What you write | What it does |
+| @code{@q(circuit, solution="…")} | a question answered by drawing a circuit |
+| @code{battery b1 at 0,0} | a part: its kind, its name, where the model answer draws it |
+| @code{wire w1 b1.+ to r1.1} | a wire between two pins |
+| @code{@qc(4)} | the question's points, as for any question |
+@endtable

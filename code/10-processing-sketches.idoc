@@ -1,0 +1,80 @@
+@style(../styles/IDocDemo.style)
+@title(Code 10: Processing sketches)
+@subtitle(Drawing and animation in the page, in the language art and design courses teach)
+
+@code{@code(processing, run)} runs a Processing sketch right in the page. Press @b{Run} under a sketch to start it; edit the code and press Run again to see the change. The sketch runs in a sealed frame: it can draw and listen to the mouse, and it can reach nothing else on the page or the network. On paper, a sketch prints its code.
+
+@section(1. A still drawing)
+
+A sketch with only @code{setup()} draws once. @code{size()} sets the canvas in pixels, and the drawing calls are the ones every Processing tutorial uses: @code{background}, @code{fill}, @code{stroke}, @code{rect}, @code{ellipse}, @code{line}.
+
+@code(processing, run)
+void setup() {
+  size(420, 220);
+  background(245, 240, 230);
+  noStroke();
+  fill(40, 90, 160);
+  rect(30, 60, 120, 120);
+  fill(200, 80, 60);
+  ellipse(250, 120, 120, 120);
+  stroke(30);
+  strokeWeight(4);
+  line(330, 60, 390, 180);
+}
+@end
+
+@section(2. Animation)
+
+@code{draw()} runs again and again, about sixty times a second. Anything that changes between calls moves. Here the angle grows a little each time, and fourteen dots ride round an ellipse.
+
+@code(processing, run)
+float angle = 0.0f;
+
+void setup() {
+  size(420, 220);
+  noStroke();
+}
+
+void draw() {
+  background(24, 28, 40);
+  for (int i = 0; i < 14; i++) {
+    float a = angle + i * TWO_PI / 14;
+    fill(90 + i * 11, 150, 255 - i * 10);
+    ellipse(210 + cos(a) * 80, 110 + sin(a) * 60, 16, 16);
+  }
+  angle = angle + 0.02f;
+}
+@end
+
+@section(3. The mouse)
+
+@code{mouseX} and @code{mouseY} say where the pointer is over the canvas. Move it across the sketch below: the circle follows, and it grows the further right it is.
+
+@code(processing, run)
+void setup() {
+  size(420, 220);
+  noStroke();
+}
+
+void draw() {
+  background(250);
+  fill(40, 140, 110, 160);
+  float d = 20 + mouseX / 4.0f;
+  ellipse(mouseX, mouseY, d, d);
+}
+@end
+
+@box(w=100%, style=tip)
+A sketch is a code block like any other: @code{@code(processing)} without @code{run} shows the code with no Run button, which is the right choice for a page about the code rather than the picture.
+@end
+
+@section(Quick reference)
+
+@table
+| What you write | What it does |
+| @code{@code(processing, run)} | a sketch with a Run button, drawn in the page |
+| @code{setup()} | runs once: the canvas size and anything drawn only once |
+| @code{draw()} | runs every frame: anything that moves |
+| @code{mouseX}, @code{mouseY} | where the pointer is over the canvas |
+| @code{@code(processing)} | the code alone, with no Run button |
+@endtable

@@ -4,11 +4,11 @@
 
 # IDoc docs
 
-**132 working documents that show what IDoc can do. Open them, change them, break them.**
+**138 working documents that show what IDoc can do. Open them, change them, break them.**
 
 [![Open IDoc](https://img.shields.io/badge/open-idoc.page-6d4fd0?style=for-the-badge)](https://idoc.page)
 [![Desktop app](https://img.shields.io/github/v/release/RU-EducationalPlatform/idoc-desktop?style=for-the-badge&label=desktop&color=1f2a37)](https://github.com/RU-EducationalPlatform/idoc-desktop/releases/latest)
-[![Documents](https://img.shields.io/badge/documents-132-2e7d6b?style=for-the-badge)](#whats-inside)
+[![Documents](https://img.shields.io/badge/documents-138-2e7d6b?style=for-the-badge)](#whats-inside)
 
 </div>
 
@@ -91,18 +91,18 @@ Follow this order the first time through. It builds up.
 
 | Folder | Documents | What is in it |
 |---|---:|---|
-| `write/` | 5 | The basics: structure, layout, text, lists, styles |
+| `write/` | 6 | The basics: structure, layout, text, lists, styles |
 | `maths/` | 3 | Equations, units, chemistry and proofs checked in the browser |
-| `questions/` | 3 | The question kinds, and how they are graded |
+| `questions/` | 4 | The question kinds, and how they are graded |
 | `variables/` | 6 | Randomised numbers and variants, so every student gets their own |
 | `exams/` | 1 | Exams on paper, scanned back in |
 | `papers/` | 29 | Front matter, theorems, citations, figures, the ten paper venues, and two full example papers |
 | `slides/` | 16 | Slide decks and presenting |
-| `code/` | 9 | Running, grading and randomising code, notebooks, hardware debugging |
+| `code/` | 11 | Running, grading and randomising code, notebooks, hardware debugging |
 | `octo/` | 20 | The Octo language, from basics to stats and signal work |
-| `charts/` | 12 | Bars, maps, 3-D terrain, distributions and every argument a chart takes |
+| `charts/` | 13 | Bars, maps, 3-D terrain, distributions and every argument a chart takes |
 | `studios/` | 12 | Drawing, circuits, music and the other studios |
-| `music/` | 1 | The music studio: score, a mixer lane for each instrument, and a drum machine |
+| `music/` | 2 | The music studio: score, a mixer lane for each instrument, and a drum machine |
 | `craft/` | 9 | The photo, drawing, film, audio, PDF, Office and imaging studios, with a guided start |
 | `modules/` | 1 | Interactive modules you can drop into a document |
 | `docent/` | 1 | A full course file, with a sample course |

@@ -1,0 +1,123 @@
+@style(../styles/IDocDemo.style)
+@title(Code 9: reactive notebooks)
+@subtitle(A notebook that keeps itself up to date)
+
+In an ordinary notebook (Code 5) you run cells by hand, top to bottom, and it is easy to forget one. A @b{reactive} notebook works like a spreadsheet made of code. Each cell knows which names it @b{reads} and which it @b{makes}. Change a name and every cell that reads it runs again, in order, and so do the cells that read @i{those}.
+
+@box(w=100%, style=tip)
+Press @b{Run all} once in each notebook below. After that, nothing on this page needs a Run button: move a slider, drag across a chart or tick a row, and watch the cells catch up.
+@end
+
+@section(1. A chain of cells)
+
+Everything starts with one switch: @code{@notebook(octo, reactive)}. Octo is the notebook's language; any cell can name another one.
+
+Here a slider sets a @b{threshold}. The first cell makes a table of cities; the SQL cell keeps the ones warmer than the threshold and calls the result @code{warm}; the JavaScript cell reads @code{warm} and writes a sentence. Under each cell a grey line says what it reads and makes.
+
+@slider(threshold, 0, 40, value=18)
+
+@notebook(octo, reactive)
+@cell(active=3)
+cities = table({'Oslo';'Cairo';'Lima';'Rome';'Delhi';'Quito';'Perth'}, [6;33;19;24;37;14;28], 'VariableNames', {'city','high'});
+printf('%d cities, highs from %d to %d degrees\n', height(cities), min(cities.high), max(cities.high));
+@cell(sql, as=warm, active=3)
+SELECT city, high FROM cities WHERE high > threshold ORDER BY high DESC
+@cell(javascript, active=3)
+const names = warm.__table.data.city;
+console.log(names.length ? `${names.length} warmer than ${threshold}°: ${names.join(", ")}` : `Nowhere is warmer than ${threshold}°.`);
+@end
+
+Move the slider to 30. The SQL cell filters again, then the JavaScript cell rewrites its sentence. Nothing above them runs: the table has not changed.
+
+@box(w=100%, style=tip)
+Values cross languages as plain values: numbers, text, lists and tables. A table made in Octo is a table in SQL, a dataframe-like object in JavaScript, and back again.
+@end
+
+@section(2. Choose rows on a chart)
+
+A chart can be an input. @code{sel=picked} on a @code{@graph} gives the page two names: @code{picked}, the chosen rows as a table, and @code{picked_i}, their row numbers (counted from 1 in Octo). Choosing nothing means every row.
+
+@graph(type=scatter, x=day, y=high, sel=picked, title=Cairo: ten days of highs)
+@data
+day,high
+1,29
+2,31
+3,30
+4,34
+5,36
+6,38
+7,35
+8,32
+9,30
+10,27
+@end
+
+@notebook(octo, reactive)
+@cell(active=3)
+d = picked.high;
+printf('%d days chosen: days %s\n', numel(d), mat2str(picked.day'));
+printf('mean high %.1f, hottest %d\n', mean(d), max(d));
+@end
+
+@columns(count=2)
+@b{Drag} a box across the points to choose them; the cell runs as you let go.
+@col
+@b{Shift-drag} draws a lasso, @b{Esc} gives every row back, and @b{Space} with a drag pans instead.
+@end
+
+@section(3. Explore a table, then choose from it)
+
+A table a cell prints is an explorer: sort by a column, filter it, add summaries, export it as CSV. Give the cell @code{sel=} and its rows can be ticked, and the ticked rows travel on like a chart selection.
+
+@notebook(octo, reactive)
+@cell(octo, sel=trips, active=3)
+T = table({'Oslo';'Cairo';'Lima';'Rome';'Delhi'}, [1250;2900;980;1460;3100], [3;5;2;4;6], 'VariableNames', {'city','cost','nights'})
+@cell(active=3)
+printf('ticked rows: %s\n', mat2str(trips_i));
+printf('total cost %d for %d nights\n', sum(trips.cost), sum(trips.nights));
+@end
+
+@box(w=100%, style=tip)
+Try @b{Transform} above the table: filter, keep, rename, sort or group without writing code, and the notebook writes the code for you as a new cell.
+@end
+
+@section(4. Cells you do not have to see)
+
+Two flags change how a cell behaves for a reader.
+
+@ul
+@code{@cell(hide)} hides a cell's code. Its output stays, and a reader can press @b{Show code}. @code{hide=lock} hides it for good, for a cell that would give an answer away.
+@code{@cell(manual)} runs only from its own @b{Run} button. When something it reads changes it is marked @b{stale} instead of running: right for a slow cell you want to run on purpose.
+@end
+
+@slider(trials, 100, 5000, value=1000)
+
+@notebook(octo, reactive)
+@cell(hide, active=3)
+rng(7);
+rolls = randi(6, trials, 2);
+sums = sum(rolls, 2);
+@cell(active=3)
+printf('%d pairs of dice; a seven came up %.1f%% of the time\n', trials, 100 * mean(sums == 7));
+@cell(manual, active=3)
+printf('the slowest analysis, run by hand: mean of all %d sums is %.3f\n', trials, mean(sums));
+@end
+
+Move the @b{trials} slider: the second cell follows, the third turns stale until you press its Run.
+
+@section(5. See how the cells connect)
+
+Press @b{Graph} in any notebook's bar to see its cells as boxes and the names between them as arrows. Hover a cell on the page to light the cells it reads from (solid outline) and the cells it feeds (dashed). Two cells that make the same name are an error, said in the notebook's bar before anything runs.
+
+@section(Quick reference)
+
+@table
+| What you write | What it does |
+| @code{@notebook(octo, reactive)} | a notebook that re-runs what a change reaches; octo, python, javascript, r or sas as its language |
+| @code{@cell(sql, as=name)} | a SQL cell whose result is the table @code{name} |
+| @code{@graph(…, sel=picked)} | a chart you choose rows on: @code{picked} and @code{picked_i} |
+| @code{@cell(octo, sel=t)} | a cell whose printed table can be ticked: @code{t} and @code{t_i} |
+| @code{@slider(k, lo, hi, value=)} | a control whose value is the name @code{k} |
+| @code{@cell(hide)}, @code{@cell(hide=lock)} | the code hidden, shown on request or never |
+| @code{@cell(manual)} | runs only from its own Run; marked stale when what it reads changes |
+@endtable

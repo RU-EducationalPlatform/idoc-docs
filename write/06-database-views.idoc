@@ -1,0 +1,88 @@
+@style(../styles/IDocDemo.style)
+@title(Write: Database views)
+@subtitle(One sheet, seen as a board, a table, a list, a calendar, a gallery or a timeline)
+
+A @code{@spreadsheet} with a name is a small database: its first row names the properties, and each row after it is one item. @code{@view} shows those rows in another shape. A view is one line, many views can look at one sheet, and every change made in a view is a change to a cell of the sheet: drag a card from Todo to Doing and that row's Status cell now says Doing, in the text of this page.
+
+@section(1. The sheet)
+
+@code{types=} says what each column holds. A @code{status} column becomes a board's columns, a @code{date} a calendar day, a @code{person} an owner, a @code{check} a tick box, a @code{number} something a footer can add up. A column with no type is text.
+
+@spreadsheet(name=tasks, types="Status:status Due:date Start:date End:date Owner:person Points:number Done:check")
+Title	Status	Due	Start	End	Owner	Points	Done
+Lab 3 rubric	Doing	2026-12-02	2026-12-01	2026-12-04	levi	3	no
+Midterm key	Todo	2026-12-09	2026-12-07	2026-12-09	ghosh	5	no
+Grade scans	Done	2026-12-15	2026-12-10	2026-12-15	levi	8	yes
+Final exam	Todo	2026-12-18	2026-12-14	2026-12-18	ghosh	10	no
+Office hours plan	Doing	2026-12-05	2026-12-03	2026-12-05	levi	2	no
+@end
+
+@code(idoc)
+@spreadsheet(name=tasks, types="Status:status Due:date Start:date End:date Owner:person Points:number Done:check")
+Title	Status	Due	Start	End	Owner	Points	Done
+Lab 3 rubric	Doing	2026-12-02	2026-12-01	2026-12-04	levi	3	no
+...
+@end
+@end
+
+@section(2. A board)
+
+@code{by=} names the column that makes the board's columns. Drag a card to another column to change it. @code{calc=} adds a footer to each column: here the points still in it.
+
+@view(tasks, board, by=Status, calc="Points:sum")
+
+@code(idoc)
+@view(tasks, board, by=Status, calc="Points:sum")
+@end
+
+@section(3. A table, filtered and sorted)
+
+@code{filter=} keeps the rows that match, and @code{sort=} orders them; a minus sign means latest first.
+
+@view(tasks, table, filter="Status != Done", sort="-Due")
+
+@code(idoc)
+@view(tasks, table, filter="Status != Done", sort="-Due")
+@end
+
+@section(4. A list and a gallery)
+
+@code{show=} picks the properties each item shows. A gallery groups its cards with @code{by=}.
+
+@view(tasks, list, show="Done Due")
+
+@view(tasks, gallery, by=Owner, show="Due Points")
+
+@code(idoc)
+@view(tasks, list, show="Done Due")
+@view(tasks, gallery, by=Owner, show="Due Points")
+@end
+
+@section(5. A calendar and a timeline)
+
+A calendar places each item on its @code{date=}. A timeline draws a bar from @code{start=} to @code{end=}; drag a bar's end and the End cell moves with it.
+
+@view(tasks, calendar, date=Due)
+
+@view(tasks, timeline, start=Start, end=End)
+
+@code(idoc)
+@view(tasks, calendar, date=Due)
+@view(tasks, timeline, start=Start, end=End)
+@end
+
+@box(w=100%, style=tip)
+Every view on this page reads the same five rows. Tick @b{Done} in the list, then look at the board: the card has already moved.
+@end
+
+@section(Quick reference)
+
+@table
+| What you write | What it does |
+| @code{@spreadsheet(name=tasks, types="…")} | the database: a column per property, a row per item |
+| @code{@view(tasks, board, by=Status)} | a column per status; drag a card to change it |
+| @code{@view(tasks, table)}, @code{list}, @code{gallery} | the rows as a table, a list, or cards |
+| @code{@view(tasks, calendar, date=Due)} | each item on its day |
+| @code{@view(tasks, timeline, start=Start, end=End)} | each item as a bar across its dates |
+| @code{filter=}, @code{sort=}, @code{show=}, @code{calc=} | which rows, in what order, which properties, and a footer sum |
+@endtable

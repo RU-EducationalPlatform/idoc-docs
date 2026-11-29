@@ -3,6 +3,8 @@
 
 `@@notebook` is a Jupyter-style notebook: cells share one kernel, so a name set in one cell is there in the next.
 
+A notebook that keeps itself up to date, re-running what a change reaches (a slider, a chart you drag across, a row you tick), is a reactive notebook: @link(09-reactive-notebooks.idoc, Code 9: reactive notebooks).
+
 @section(Cells sharing a kernel)
 
 `kernel=` is python or js; a bare @@cell keeps the previous cell's language.

@@ -6,7 +6,7 @@ A @@music block is a score, and it is also a small studio. Write the notes as te
 
 Press Play on any block on this page. The first play downloads the recorded instruments. On the desktop app they come from the music add-on, so they work with no network.
 
-@section(The same piece, three ways of looking at it)
+@section(First steps: the same piece, three ways of looking at it)
 
 Here is a short piece for violin, cello and piano. The block's toolbar has three buttons: Score, Studio and Beats. Try each one.
 
@@ -25,7 +25,11 @@ lane piano -9dB pan=0 fx=hall:22
 
 @b{Beats.} Three built-in drum kits made from synthesis, so there are no samples to download. Each row is a drum and each step is a hit, and you drag a step to change how hard it hits. You can keep several patterns and say which one plays in each bar.
 
-@section(Every change is a line of text)
+@section(Why and when to use a studio block)
+
+Use a plain score block when you only need notation: a scale in a theory handout, a melody to sing. Reach for the studio views when the sound itself is the lesson: balancing a quartet, teaching what an equaliser or a compressor does, building a rhythm with a class, or recording a student reading a passage over a backing track. Because the score stays the single source, a handout can show the staff, the PDF can print it, and the same block can be mixed live in class with no second file to keep in step.
+
+@section(Patterns: every change is a line of text)
 
 When you move a fader in the Studio view, the block's text changes. The lines under the notes are the mixer, and you can write them by hand too.
 
@@ -74,6 +78,10 @@ The look of the block follows its @b{theme}. @b{studio} is the dark graphite loo
 violin: p D5:h F#5:q A5:q | G5:h F#5:h | E5:q F#5:q G5:q E5:q | D5:w
 cello: p D3:w | G2:w | A2:w | D3:w
 @end
+
+@section(Putting it together)
+
+A worked sequence for a lesson on balance. Start with the first block on this page and press Play on the Score view. Switch to Studio and bring the cello down by 6 dB, then listen again: the line you hear most has moved. Open Beats, give the piece a pattern that matches its tempo, and mute the violin to hear only the harmony and the drums. Last, press record, read a sentence over the result, and export the mix. Each of those steps is a line of text in the block, so the finished lesson can be handed out, edited and replayed exactly. When you want a bigger piece, the opera on the next page uses the same block with soloists, a choir and a full orchestra.
 
 @section(Where to go next)
 

@@ -1,0 +1,127 @@
+@style(../styles/IDocDemo.style)
+@title(Charts: Moving charts)
+@subtitle(A chart that plays on screen, and what it becomes on paper)
+
+A bubble chart with a @code{time=} column moves: each value of that column is a moment, and the chart plays from the first to the last. On screen it has a play button and a slider. On paper it cannot move, so @code{print=} says what the PDF shows instead: one moment, a row of moments, or an animation a PDF reader can play. Each chart is followed by the source that drew it.
+
+@section(1. A chart that plays)
+
+Name the moment column with @code{time=}. @code{size=} sets each bubble's area, @code{color=} groups the bubbles, and @code{label=} names each one, so a bubble keeps its colour and name as it moves.
+
+@graph(type=bubble, x=income, y=life, size=pop, color=region, time=year, label=country, xlabel=Income per person (thousands), ylabel=Life expectancy, title=Three countries over thirty years)
+@data
+year,country,region,income,life,pop
+1990,Ardena,South,2,58,30
+1990,Belmor,East,9,69,12
+1990,Calvia,West,25,76,8
+2000,Ardena,South,3,62,34
+2000,Belmor,East,13,72,13
+2000,Calvia,West,30,78,9
+2010,Ardena,South,5,66,38
+2010,Belmor,East,18,75,14
+2010,Calvia,West,36,80,9
+2020,Ardena,South,8,70,41
+2020,Belmor,East,24,77,15
+2020,Calvia,West,42,82,10
+@end
+
+@code(idoc)
+@graph(type=bubble, x=income, y=life, size=pop, color=region, time=year, label=country, xlabel=Income per person (thousands), ylabel=Life expectancy, title=Three countries over thirty years)
+@data
+year,country,region,income,life,pop
+1990,Ardena,South,2,58,30
+1990,Belmor,East,9,69,12
+...
+2020,Calvia,West,42,82,10
+@end
+@end
+
+@box(w=100%, style=tip)
+The axes are fixed to the whole table, not to one moment, so a bubble that moves right really did grow: the frame never rescales under it.
+@end
+
+@section(2. On paper: one moment)
+
+@code{print=poster} prints a single moment. Without @code{at=} it is the last one; @code{at=2000} picks that year (or the nearest one the table has).
+
+@graph(type=bubble, x=income, y=life, size=pop, color=region, time=year, label=country, print=poster, at=2000, xlabel=Income, ylabel=Life expectancy, title=One moment)
+@data
+year,country,region,income,life,pop
+1990,Ardena,South,2,58,30
+1990,Belmor,East,9,69,12
+1990,Calvia,West,25,76,8
+2000,Ardena,South,3,62,34
+2000,Belmor,East,13,72,13
+2000,Calvia,West,30,78,9
+2010,Ardena,South,5,66,38
+2010,Belmor,East,18,75,14
+2010,Calvia,West,36,80,9
+2020,Ardena,South,8,70,41
+2020,Belmor,East,24,77,15
+2020,Calvia,West,42,82,10
+@end
+
+@code(idoc)
+@graph(type=bubble, x=income, y=life, size=pop, color=region, time=year, label=country, print=poster, at=2000, xlabel=Income, ylabel=Life expectancy, title=One moment)
+@end
+
+@section(3. On paper: the moments side by side)
+
+@code{print=strip} prints several moments in one row, in order, so a reader sees the change at a glance. @code{frames=} says how many; they are spread evenly from the first moment to the last.
+
+@graph(type=bubble, x=income, y=life, size=pop, color=region, time=year, label=country, print=strip, frames=3, xlabel=Income, ylabel=Life expectancy, title=Three moments)
+@data
+year,country,region,income,life,pop
+1990,Ardena,South,2,58,30
+1990,Belmor,East,9,69,12
+1990,Calvia,West,25,76,8
+2000,Ardena,South,3,62,34
+2000,Belmor,East,13,72,13
+2000,Calvia,West,30,78,9
+2010,Ardena,South,5,66,38
+2010,Belmor,East,18,75,14
+2010,Calvia,West,36,80,9
+2020,Ardena,South,8,70,41
+2020,Belmor,East,24,77,15
+2020,Calvia,West,42,82,10
+@end
+
+@code(idoc)
+@graph(type=bubble, x=income, y=life, size=pop, color=region, time=year, label=country, print=strip, frames=3, xlabel=Income, ylabel=Life expectancy, title=Three moments)
+@end
+
+@section(4. On paper: an animation)
+
+@code{print=animate} keeps @code{frames=} moments inside the PDF. Adobe Acrobat and Acrobat Reader play them where the chart is printed. Every other reader, and every printer, shows the last moment, so the page is never blank.
+
+@graph(type=bubble, x=income, y=life, size=pop, color=region, time=year, label=country, print=animate, frames=12, xlabel=Income, ylabel=Life expectancy, title=Press play in Acrobat)
+@data
+year,country,region,income,life,pop
+1990,Ardena,South,2,58,30
+1990,Belmor,East,9,69,12
+1990,Calvia,West,25,76,8
+2000,Ardena,South,3,62,34
+2000,Belmor,East,13,72,13
+2000,Calvia,West,30,78,9
+2010,Ardena,South,5,66,38
+2010,Belmor,East,18,75,14
+2010,Calvia,West,36,80,9
+2020,Ardena,South,8,70,41
+2020,Belmor,East,24,77,15
+2020,Calvia,West,42,82,10
+@end
+
+@code(idoc)
+@graph(type=bubble, x=income, y=life, size=pop, color=region, time=year, label=country, print=animate, frames=12, xlabel=Income, ylabel=Life expectancy, title=Press play in Acrobat)
+@end
+
+@section(Quick reference)
+
+@table
+| What you write | What it does |
+| @code{time=year} | the column whose values are the moments; the chart plays through them |
+| @code{size=}, @code{color=}, @code{label=} | each bubble's area, its group, its name |
+| @code{print=poster}, @code{at=} | the PDF shows one moment: the last, or the one @code{at=} names |
+| @code{print=strip}, @code{frames=} | the PDF shows that many moments in a row |
+| @code{print=animate}, @code{frames=} | the PDF plays that many moments in Acrobat, and shows the last one anywhere else |
+@endtable
