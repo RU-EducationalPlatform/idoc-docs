@@ -1,8 +1,7 @@
-Hyperparameter configurations of \ours and LoRA for fine-tuning LLaVA-1.5-7B with visual instruction tuning datasets.
+Hyperparameter configurations of DoRA and LoRA for fine-tuning LLaVA-1.5-7B with visual instruction tuning datasets.
 
-\vskip 0.1in
 @table(border)
-| @b{Hyperparameters} | \ours | LoRA |
+| @b{Hyperparameters} | DoRA | LoRA |
 | Rank r | >2 128 |
 | @eqi(alpha) | >2 256 |
 | Dropout | >2 0.05 |
@@ -15,5 +14,4 @@ Hyperparameter configurations of \ours and LoRA for fine-tuning LLaVA-1.5-7B wit
 | Where | >2 Q,K,V,O,Up,Down,Gate |
 @endtable
 
-\label{tab:llava_hyperparamters}
-\vskip -0.1in
+@label(tab:llava_hyperparamters)

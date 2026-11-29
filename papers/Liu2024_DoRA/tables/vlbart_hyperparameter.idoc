@@ -1,8 +1,7 @@
-Hyperparameter configurations of \ours for fine-tuning VL-Bart on image/video-text tasks.
+Hyperparameter configurations of DoRA for fine-tuning VL-Bart on image/video-text tasks.
 
-\vskip 0.1in
 @table(border)
-| @b{Hyperparameters (\ours)} | image-text | video-text |
+| @b{Hyperparameters (DoRA)} | image-text | video-text |
 | Rank r | >2 128 |
 | @eqi(alpha) | >2 128 |
 | Dropout | >2 0.0 |
@@ -15,5 +14,4 @@ Hyperparameter configurations of \ours for fine-tuning VL-Bart on image/video-te
 | Where | >2 Q,K |
 @endtable
 
-\label{tab:vlbart_hyperparameters}
-\vskip -0.1in
+@label(tab:vlbart_hyperparameters)
