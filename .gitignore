@@ -1,0 +1,7 @@
+# Derived picture blocks — a content-addressed CACHE the editor builds beside
+# the originals it is made from (a WebP web tier, a thumbnail, a print tier,
+# a ThumbHash). Nothing here is authored and nothing here is needed to open a
+# document: delete it and the next save rebuilds it. Committed, it is tens of
+# megabytes of binary that changes every time anybody opens a picture, and it
+# conflicts on every pull. The IDoc repo ignores it for the same reason.
+.blocks/
